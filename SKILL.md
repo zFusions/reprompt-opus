@@ -1,9 +1,9 @@
 ---
 name: reprompt-opus
-description: Rewrites a rough, dictated or bloated prompt into a clear, compact prompt for Claude Opus 5.6 without adding or losing anything the author said. Use only when the user types /reprompt-opus or asks to optimize, clean up, shorten or rewrite a prompt for Opus 5.6 ("optimise ce prompt", "réécris ce prompt pour Opus"). Handles one-off requests, system prompts, CLAUDE.md files and skills. Not for carrying out the prompt.
+description: Rewrites a rough, dictated or bloated prompt into a clear, compact prompt for Claude Opus 5.6 without adding or losing anything the author said. Use only when the user types /reprompt-opus or asks to optimize, clean up, shorten or rewrite a prompt for Opus 5.6 ("optimize this prompt", "rewrite this prompt for Opus"), in any language. Handles one-off requests, system prompts, CLAUDE.md files and skills. Not for carrying out the prompt.
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Reprompt Opus 5.6
@@ -55,7 +55,7 @@ For a system prompt, CLAUDE.md or skill, edit line by line instead of applying p
 
 ## Reply
 
-If you can create files, write only the prompt to `prompt-optimise.md` and hand over that file; never overwrite the author's original, and pick another name if a file you didn't create already has that one. Otherwise give one code block, with a fence longer than any fence inside it. No signature or comment inside the prompt.
+If you can create files, write only the prompt to `optimized-prompt.md` and hand over that file; never overwrite the author's original, and pick another name if a file you didn't create already has that one. Otherwise give one code block, with a fence longer than any fence inside it. No signature or comment inside the prompt.
 
 Outside the prompt, in the user's language, add only what applies, one line each:
 

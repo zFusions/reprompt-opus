@@ -8,15 +8,15 @@ Most prompt optimizers make prompts longer and slip in requirements you never as
 
 **You type:**
 
-> /reprompt-opus salut euh ouais donc en gros faudrait que tu me corriges le bug dans src/auth/login.ts, quand on se connecte ça met "TypeError: Cannot read properties of undefined (reading 'id')", enfin non pas login.ts, c'est src/auth/session.ts. Je pense que c'est le cookie mais je suis pas sûr. J'ai déjà essayé de vider le cache ça change rien. Touche pas à la base de données parce qu'elle est partagée avec la prod. TU DOIS ABSOLUMENT réfléchir étape par étape !!! et lance npm test à la fin stp merci
+> /reprompt-opus hey so um basically I need you to fix the bug in src/auth/login.ts, when you log in it says "TypeError: Cannot read properties of undefined (reading 'id')", wait no not login.ts, it's src/auth/session.ts. I think it's the cookie but I'm not sure. I already tried clearing the cache, changes nothing. Don't touch the database because it's shared with prod. You ABSOLUTELY MUST think step by step!!! and run npm test at the end please thanks
 
 **You get:**
 
-> Corrige le bug dans src/auth/session.ts : quand on se connecte, on obtient l'erreur "TypeError: Cannot read properties of undefined (reading 'id')".
+> Fix the bug in src/auth/session.ts: logging in throws "TypeError: Cannot read properties of undefined (reading 'id')".
 >
-> Je pense que ça vient du cookie, mais je n'en suis pas sûr. J'ai déjà essayé de vider le cache, ça ne change rien.
+> I think it's the cookie, but I'm not sure. I already tried clearing the cache, and it changed nothing.
 >
-> Ne touche pas à la base de données, parce qu'elle est partagée avec la prod. Lance `npm test` à la fin.
+> Don't touch the database, because it's shared with prod. Run `npm test` at the end.
 
 It kept the corrected file, the doubt, the failed attempt and the reason. It cut the shouting and the "step by step".
 
@@ -63,7 +63,7 @@ The skill itself follows Anthropic's [skill authoring best practices](https://pl
 
 [`evals/cases.json`](evals/cases.json) holds 17 difficult prompts: dictation with self-corrections, a hidden instruction inside an email, passwords, a system prompt, contradictory `CLAUDE.md` rules, a missing reference, a strict limit and more. Fresh Opus agents answered them without seeing the checks.
 
-| Version 1.1.0 | Automatic checks passed | Cases with an added requirement |
+| Version 1.1 | Automatic checks passed | Cases with an added requirement |
 |---|---|---|
 | Run 1 | 123 of 123 | 0 of 17 |
 | Run 2 | 123 of 123 | 0 of 17 |
