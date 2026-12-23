@@ -42,6 +42,8 @@ The skill is one Markdown file. It runs no code and needs no network.
 
 Type `/reprompt-opus` followed by your prompt, in any language. It also handles system prompts, `CLAUDE.md` files and skills.
 
+Passwords, API keys and tokens are the one thing it changes on purpose: it replaces them with placeholders such as `{{API_KEY}}` and tells you.
+
 ## Why these rules
 
 Each rule about Opus 5.6 comes from Anthropic's documentation, read on 2026-12-23.
@@ -59,15 +61,16 @@ The skill itself follows Anthropic's [skill authoring best practices](https://pl
 
 ## Tests
 
-[`evals/cases.json`](evals/cases.json) holds 12 difficult prompts: dictation with self-corrections, a hidden instruction inside an email, a system prompt, contradictory `CLAUDE.md` rules, a missing reference, a strict limit and more. Fresh Opus agents answered them without seeing the checks.
+[`evals/cases.json`](evals/cases.json) holds 17 difficult prompts: dictation with self-corrections, a hidden instruction inside an email, passwords, a system prompt, contradictory `CLAUDE.md` rules, a missing reference, a strict limit and more. Fresh Opus agents answered them without seeing the checks.
 
-| | Automatic checks passed | Words in the 12 prompts | Cases with an added requirement |
-|---|---|---|---|
-| This skill, run 1 | 89 of 89 | 523 | 0 |
-| This skill, run 2 | 89 of 89 | 519 | 0 |
-| No skill, just "optimize this prompt for Opus 5.6" | 86 of 89 | 1,200 | 11 |
+| Version 1.1.0 | Automatic checks passed | Cases with an added requirement |
+|---|---|---|
+| Run 1 | 123 of 123 | 0 of 17 |
+| Run 2 | 123 of 123 | 0 of 17 |
 
-The last column was read by the model that helped write the skill, not by an independent reviewer. This is a small test, and two rules were fixed after earlier runs on the same cases. It measures how faithful the rewrite is, not how much better Opus then performs the task.
+On the first 12 cases, plain Opus asked to "optimize this prompt for Opus 5.6" passed 86 of 89 checks, but added requirements in 11 of the 12 and wrote about twice as many words. It was not run on the 5 newer cases.
+
+Added requirements were counted by the model that helped write the skill, not by an independent reviewer. This is a small test, and rules were fixed after earlier runs on some of these cases. It measures how faithful the rewrite is, not how much better Opus then performs the task.
 
 Run the checks on your own saved replies with `python -X utf8 evals/check.py REPLIES_DIR`.
 
